@@ -1,0 +1,16 @@
+name: GitHubProxyNodes
+on: 
+  workflow_dispatch: # هادي باش تلونصي البوت بيدك
+
+jobs:
+  run-proxy:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [1, 2, 3, 4, 5] # دير 5 فـ الأول للتجربة
+    steps:
+      - name: Send Signal to Termux
+        run: |
+          curl -X POST "${{ secrets.TUNNEL_URL }}" \
+          -H "Content-Type: application/json" \
+          -d '{"node_id": "${{ matrix.node }}", "action": "ping"}'
